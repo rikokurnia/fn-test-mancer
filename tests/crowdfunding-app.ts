@@ -7,19 +7,27 @@ describe("crowdfunding-app", () => {
   const provider = anchor.AnchorProvider.env();
   anchor.setProvider(provider);
 
-  // Menggunakan Program tanpa generic agar tidak bentrok dengan Yarn PnP
   const program = anchor.workspace.CrowdfundingApp as Program;
   const creator = provider.wallet;
 
-  // Derivasi PDA Campaign
+  const campaignId = new BN(1);
+
   const [campaignPDA] = anchor.web3.PublicKey.findProgramAddressSync(
-    [Buffer.from("campaign"), creator.publicKey.toBuffer()],
+    [
+      Buffer.from("campaign"),
+      creator.publicKey.toBuffer(),
+      campaignId.toArrayLike(Buffer, "le", 8),
+    ],
     program.programId
   );
 
-  // Derivasi PDA Vault
   const [vaultPDA] = anchor.web3.PublicKey.findProgramAddressSync(
     [Buffer.from("vault"), campaignPDA.toBuffer()],
+    program.programId
+  );
+
+  const [contributorRecordPDA] = anchor.web3.PublicKey.findProgramAddressSync(
+    [Buffer.from("contributor"), campaignPDA.toBuffer(), creator.publicKey.toBuffer()],
     program.programId
   );
 
@@ -28,7 +36,7 @@ describe("crowdfunding-app", () => {
     const tomorrow = Math.floor(Date.now() / 1000) + 86400;
 
     await program.methods
-      .createCampaign(goal, new BN(tomorrow))
+      .createCampaign(campaignId, goal, new BN(tomorrow))
       .accounts({
         campaign: campaignPDA,
         vault: vaultPDA,
@@ -50,6 +58,7 @@ describe("crowdfunding-app", () => {
       .accounts({
         campaign: campaignPDA,
         vault: vaultPDA,
+        contributorRecord: contributorRecordPDA,
         donor: creator.publicKey,
         systemProgram: anchor.web3.SystemProgram.programId,
       })
@@ -68,6 +77,7 @@ describe("crowdfunding-app", () => {
       .accounts({
         campaign: campaignPDA,
         vault: vaultPDA,
+        contributorRecord: contributorRecordPDA,
         donor: creator.publicKey,
         systemProgram: anchor.web3.SystemProgram.programId,
       })

@@ -6,7 +6,7 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-crowdfunding_app = "2DgoX3igQZqCFVHPozADcrS4RweaPNTaSmajMsautCG5"
+crowdfunding_app = "CgWdwBgnBGxU1G95YPhRT3oBYTKszFPrM6npCjVsTSdk"
 
 [provider]
 cluster = "localnet"
