@@ -86,7 +86,3 @@ Proyek ini dilisensikan di bawah MIT License.
 
 ---
 
-### 💡 Catatan Live Coding (Internal)
-> **Pesan untuk kamu:** Jika interviewer melihat GitHub ini, mereka akan melihat pola pikir sistematis. Jelaskan analogi **"Map Coklat"** jika mereka bertanya tentang bagian `signer_seeds` di `lib.rs`!
-
-**Good luck interview-nya! Hajar!** 🚀🔥
